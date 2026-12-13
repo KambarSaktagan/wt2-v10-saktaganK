@@ -1,0 +1,33 @@
+[
+  {
+    "id": "6d4b7b5e-59a0-4eda-b221-231264203919",
+    "input": {
+      "courses": [
+        {
+          "course": "Seed: Kambar Saktagan, ID 253595",
+          "credits": 3,
+          "percentage": 92
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "course": "Seed: Kambar Saktagan, ID 253595",
+          "credits": 3,
+          "percentage": 92,
+          "letter": "A-",
+          "points": 3.67,
+          "gradeCategory": "excellent"
+        }
+      ],
+      "totalCredits": 3,
+      "gpa": 3.67,
+      "category": {
+        "label": "Excellent",
+        "cssClass": "excellent"
+      }
+    },
+    "createdAt": "2026-12-13T17:10:38.482Z"
+  }
+]
