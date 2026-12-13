@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AITU GPA Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>AITU GPA Calculator</h1>
+    <nav>
+      <a href="/about">About</a>
+      <a href="/api/history">History (JSON)</a>
+    </nav>
+    {{ERRORS}}
+    <form method="post" action="/calculate">
+      <div id="rows">
+  {{ROWS}}
+      </div>
+      <p class="buttons">
+        <button type="button" id="add-course">Add course</button>
+        <button type="button" id="remove-course">Remove course</button>
+      </p>
+      <button type="submit">Calculate GPA</button>
+    </form>
+  </main>
+  {{FOOTER}}
+  <script>
+    var rows = document.getElementById('rows');
+
+    document.getElementById('add-course').addEventListener('click', function () {
+      var all = rows.querySelectorAll('.course-row');
+      if (all.length >= 20) {
+        return;
+      }
+      var n = all.length; // index of the new row
+      var copy = all[all.length - 1].cloneNode(true);
+
+      copy.querySelectorAll('.error').forEach(function (e) { e.remove(); });
+      copy.querySelector('.row-title').textContent = 'Course ' + (n + 1);
+      copy.querySelectorAll('input').forEach(function (input) {
+        input.value = '';
+        input.removeAttribute('required');
+        input.removeAttribute('aria-describedby');
+        input.removeAttribute('aria-invalid');
+        input.id = input.name + '-' + n;
+      });
+      copy.querySelectorAll('label').forEach(function (label) {
+        label.setAttribute('for', label.getAttribute('for').replace(/-\d+$/, '-' + n));
+      });
+      rows.appendChild(copy);
+    });
+
+    document.getElementById('remove-course').addEventListener('click', function () {
+      var all = rows.querySelectorAll('.course-row');
+      if (all.length > 1) {
+        all[all.length - 1].remove();
+      }
+    });
+  </script>
+</body>
+</html>

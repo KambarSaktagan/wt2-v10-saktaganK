@@ -1,0 +1,8 @@
+/* Minimal stub; full styling comes in the UI commit. */
+body {
+  font-family: sans-serif;
+  margin: 1rem;
+}
+.error {
+  color: #b00020;
+}
