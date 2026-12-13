@@ -8,7 +8,7 @@ Assignment 1 for **Web Technologies 2 (Back End), WT (B) 1208** — Server-Side 
 
 ## Prerequisites
 
-Node.js current LTS: 24.x or newer (developed on 26.x).
+Node.js current LTS: 26.x or newer (developed on v26.15.0).
 
 ## Run
 
