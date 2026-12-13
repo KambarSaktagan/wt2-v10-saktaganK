@@ -85,12 +85,10 @@ GPA = sum(credits × points) / total credits, rounded to 2 decimals.
 
 ## Screenshots
 
-Screenshots are to be added.
-
-- `screenshots/form.png` — to be added
-- `screenshots/result.png` — to be added
-- `screenshots/error-400.png` — to be added
-- `screenshots/postman-api-calculate.png` — to be added
+![GPA Calculator Form](screenshots/form.png)
+![GPA Calculation Result](screenshots/result.png)
+![Server-side 400 Validation Error](screenshots/error-400.png)
+![Postman GET /api/calculate Response](screenshots/postman-api-calculate.png)
 
 ## Decisions
 
