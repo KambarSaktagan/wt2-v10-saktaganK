@@ -1,8 +1,215 @@
-/* Minimal stub; full styling comes in the UI commit. */
-body {
-  font-family: sans-serif;
-  margin: 1rem;
+/* Plain, high-contrast, mobile-first styles. */
+* {
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #111;
+  background: #f4f6f8;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+a {
+  color: #0b3d91;
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+/* Visible focus for keyboard users */
+a:focus,
+button:focus,
+input:focus {
+  outline: 3px solid #ff9800;
+  outline-offset: 2px;
+}
+
+/* Form */
+.course-row {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.row-title {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+.field {
+  margin-bottom: 0.75rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 2px solid #555;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+}
+
+input[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  color: #fff;
+  background: #0b3d91;
+  border: 2px solid #0b3d91;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type="button"] {
+  color: #0b3d91;
+  background: #fff;
+}
+
+.buttons button {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Errors */
 .error {
-  color: #b00020;
+  margin: 0.25rem 0 0;
+  color: #8a0016;
+  font-weight: bold;
+}
+
+.error::before {
+  content: "\26A0  ";
+}
+
+.error-summary {
+  background: #fdecea;
+  border: 2px solid #b00020;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  color: #5c0010;
+}
+
+/* Tables: scroll sideways inside the wrapper instead of overflowing the page */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 30rem;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid #555;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+th {
+  background: #dde3ea;
+}
+
+.gpa {
+  font-size: 1.5rem;
+}
+
+/* Badges: colour AND text (plus an icon), so colour is never the only cue */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge.excellent {
+  background: #1b5e20;
+}
+
+.badge.excellent::before {
+  content: "\2605  ";
+}
+
+.badge.good {
+  background: #00695c;
+}
+
+.badge.good::before {
+  content: "\2713  ";
+}
+
+.badge.satisfactory {
+  background: #8a4b00;
+}
+
+.badge.satisfactory::before {
+  content: "\25CF  ";
+}
+
+.badge.at-risk {
+  background: #b00020;
+}
+
+.badge.at-risk::before {
+  content: "\26A0  ";
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 0.5rem;
+}
+
+.site-footer {
+  max-width: 52rem;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  border-top: 2px solid #555;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 700px) {
+  .course-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 1rem;
+  }
+
+  .row-title {
+    grid-column: 1 / -1;
+  }
 }
