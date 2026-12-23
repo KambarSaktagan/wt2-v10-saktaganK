@@ -1,0 +1,100 @@
+<%- include('partials/header', { nav: 'calculator' }) %>
+    <h1>AITU GPA Calculator</h1>
+    <p>Enter each course with its credits and percentage. Fully blank rows are ignored.</p>
+
+    <% if (errorMessages.length > 0) { %>
+      <div class="error-summary" role="alert">
+        <p>Please fix the following:</p>
+        <ul>
+          <% for (const text of errorMessages) { %>
+            <li><%= text %></li>
+          <% } %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form method="post" action="/calculator">
+      <div id="rows">
+        <% rows.forEach((row, i) => { %>
+          <% const required = i === 0; %>
+          <div class="course-row">
+            <p class="row-title">Course <%= i + 1 %></p>
+            <% for (const f of [
+                 { name: 'course', label: 'Course name (optional)', attrs: { type: 'text', maxlength: 60 } },
+                 { name: 'credits', label: 'Credits (1-10)', attrs: { type: 'number', min: 1, max: 10, step: 1 } },
+                 { name: 'percentage', label: 'Percentage (0-100)', attrs: { type: 'number', min: 0, max: 100, step: 1 } },
+               ]) { %>
+              <% const err = errors[`courses[${i}].${f.name}`]; %>
+              <div class="field">
+                <label for="<%= f.name %>-<%= i %>"><%= f.label %></label>
+                <input id="<%= f.name %>-<%= i %>" name="<%= f.name %>" value="<%= row[f.name] %>"
+                  <% for (const [attr, val] of Object.entries(f.attrs)) { %> <%= attr %>="<%= val %>"<% } %>
+                  <% if (required && f.name !== 'course') { %> required<% } %>
+                  <% if (err) { %> aria-invalid="true" aria-describedby="error-<%= f.name %>-<%= i %>"<% } %>>
+                <% if (err) { %><p class="error" id="error-<%= f.name %>-<%= i %>"><%= err %></p><% } %>
+              </div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+      <p class="buttons">
+        <button type="button" id="add-course" class="secondary">Add course</button>
+        <button type="button" id="remove-course" class="secondary">Remove course</button>
+      </p>
+      <button type="submit">Calculate GPA</button>
+    </form>
+
+    <% if (result) { %>
+      <section class="result" aria-labelledby="result-heading">
+        <h2 id="result-heading">GPA result</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Course</th><th scope="col">Credits</th><th scope="col">Percentage</th><th scope="col">Letter</th><th scope="col">Points</th><th scope="col">Category</th></tr>
+            </thead>
+            <tbody>
+              <% for (const c of result.courses) { %>
+                <tr>
+                  <td><%= c.course %></td>
+                  <td><%= c.credits %></td>
+                  <td><%= c.percentage %></td>
+                  <td><%= c.letter %></td>
+                  <td><%= c.points.toFixed(2) %></td>
+                  <td><%= c.gradeCategory %></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+        <p>Total credits: <strong><%= result.totalCredits %></strong></p>
+        <p>GPA: <strong class="gpa"><%= result.gpa.toFixed(2) %></strong>
+          <span class="badge <%= result.category.cssClass %>"><%= result.category.label %></span></p>
+      </section>
+    <% } %>
+
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">Recent calculations</h2>
+      <% if (history.length === 0) { %>
+        <p>No calculations yet.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Courses</th><th scope="col">Credits</th><th scope="col">GPA</th><th scope="col">Standing</th></tr>
+            </thead>
+            <tbody>
+              <% for (const record of history) { %>
+                <tr>
+                  <td><%= record.createdAt %></td>
+                  <td><%= record.result.courses.map((c) => c.course).join(', ') %></td>
+                  <td><%= record.result.totalCredits %></td>
+                  <td><%= record.result.gpa.toFixed(2) %></td>
+                  <td><span class="badge <%= record.result.category.cssClass %>"><%= record.result.category.label %></span></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+<%- include('partials/footer') %>
