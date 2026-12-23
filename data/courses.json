@@ -1,0 +1,122 @@
+[
+  {
+    "id": "3a9610a5-92da-4ee1-b881-bc9c25514bd1",
+    "code": "WT1208",
+    "title": "Web Technologies 2 (Back End)",
+    "credits": 5,
+    "trimester": 4,
+    "language": "en",
+    "capacity": 120,
+    "description": "Server-side programming with Node.js, Express 5, EJS views, REST APIs and JSON storage. Course platform project by Kambar Saktagan (student ID 253595), Variant 10.",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "945bf95b-f772-44d5-b607-f111b97d890c",
+    "code": "WT1107",
+    "title": "Web Technologies 1 (Front End)",
+    "credits": 5,
+    "trimester": 3,
+    "language": "en",
+    "capacity": 120,
+    "description": "Semantic HTML, modern CSS layouts, responsive design and browser JavaScript.",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "1ebf6351-f5ef-4907-a79a-ac111860d795",
+    "code": "DSA1103",
+    "title": "Algorithms and Data Structures",
+    "credits": 5,
+    "trimester": 2,
+    "language": "en",
+    "capacity": 150,
+    "description": "Arrays, linked lists, trees, graphs, sorting, searching and complexity analysis.",
+    "createdAt": "2026-12-01T11:00:00.000Z",
+    "updatedAt": "2026-12-01T11:00:00.000Z"
+  },
+  {
+    "id": "b861b522-35cd-4fc6-9b67-63da2f0dd3ab",
+    "code": "MATH1101",
+    "title": "Calculus 1",
+    "credits": 5,
+    "trimester": 1,
+    "language": "en",
+    "capacity": 200,
+    "description": "Limits, derivatives, integrals and their applications in computing.",
+    "createdAt": "2026-12-01T12:00:00.000Z",
+    "updatedAt": "2026-12-01T12:00:00.000Z"
+  },
+  {
+    "id": "52dfc78f-3647-4c1b-8ed2-d182cf799522",
+    "code": "DB2201",
+    "title": "Database Management Systems",
+    "credits": 5,
+    "trimester": 4,
+    "language": "ru",
+    "capacity": 100,
+    "description": "Relational modelling, SQL, normalisation, transactions and indexing in PostgreSQL.",
+    "createdAt": "2026-12-01T13:00:00.000Z",
+    "updatedAt": "2026-12-01T13:00:00.000Z"
+  },
+  {
+    "id": "c6a345cd-4f53-4aac-8f9c-3dfc81f0a9f0",
+    "code": "OS2105",
+    "title": "Operating Systems",
+    "credits": 4,
+    "trimester": 5,
+    "language": "ru",
+    "capacity": 90,
+    "description": "Processes, threads, scheduling, memory management and file systems.",
+    "createdAt": "2026-12-01T14:00:00.000Z",
+    "updatedAt": "2026-12-01T14:00:00.000Z"
+  },
+  {
+    "id": "e321ae0c-3732-420e-ae26-38784397fa6b",
+    "code": "CN2210",
+    "title": "Computer Networks",
+    "credits": 4,
+    "trimester": 5,
+    "language": "kz",
+    "capacity": 80,
+    "description": "TCP/IP stack, routing, HTTP, DNS and network security basics.",
+    "createdAt": "2026-12-01T15:00:00.000Z",
+    "updatedAt": "2026-12-01T15:00:00.000Z"
+  },
+  {
+    "id": "fdc7bb51-14b6-4f3c-a93d-d4f61657f997",
+    "code": "KAZ1102",
+    "title": "Kazakh Language",
+    "credits": 3,
+    "trimester": 1,
+    "language": "kz",
+    "capacity": 60,
+    "description": "Academic and professional Kazakh for IT students.",
+    "createdAt": "2026-12-01T16:00:00.000Z",
+    "updatedAt": "2026-12-01T16:00:00.000Z"
+  },
+  {
+    "id": "a32e701e-da5c-4127-aaae-da0face40d5d",
+    "code": "SE3301",
+    "title": "Software Engineering",
+    "credits": 5,
+    "trimester": 6,
+    "language": "en",
+    "capacity": 110,
+    "description": "Requirements, design patterns, testing, Git workflows and agile team projects.",
+    "createdAt": "2026-12-01T17:00:00.000Z",
+    "updatedAt": "2026-12-01T17:00:00.000Z"
+  },
+  {
+    "id": "ad6652a2-226c-442d-84e1-16215bdc915e",
+    "code": "ML3402",
+    "title": "Introduction to Machine Learning",
+    "credits": 6,
+    "trimester": 7,
+    "language": "en",
+    "capacity": 70,
+    "description": "Regression, classification, clustering and model evaluation with Python.",
+    "createdAt": "2026-12-01T18:00:00.000Z",
+    "updatedAt": "2026-12-01T18:00:00.000Z"
+  }
+]
