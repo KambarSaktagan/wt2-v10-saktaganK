@@ -160,10 +160,10 @@ A1:
 ![Server-side 400 Validation Error](screenshots/error-400.png)
 ![Postman GET /api/calculate Response](screenshots/postman-api-calculate.png)
 
-A2 (to be captured):
+A2:
 
-- `screenshots/a2-list-filters.png` — list page with active search/filter/sort
-- `screenshots/a2-form-errors.png` — create/edit form showing 400/409 errors and preserved values
-- `screenshots/a2-details.png` — course details page with success banner
-- `screenshots/a2-404.png` — 404 error page
-- `screenshots/a2-xss-test.png` — course titled `<script>alert(1)</script>` rendered safely with no alert
+![Courses List with Filters](screenshots/a2-list-filters.png)
+![Form Validation Errors](screenshots/a2-form-errors.png)
+![Course Details Page](screenshots/a2-details.png)
+![404 Not Found Page](screenshots/a2-404.png)
+![XSS Escaping Test](screenshots/a2-xss-test.png)
