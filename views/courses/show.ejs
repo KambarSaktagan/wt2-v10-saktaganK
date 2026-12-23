@@ -1,0 +1,26 @@
+<%- include('../partials/header', { nav: 'courses' }) %>
+    <% if (banner) { %>
+      <p class="banner success" role="status"><%= banner %></p>
+    <% } %>
+
+    <p><a href="/courses">&larr; All courses</a></p>
+    <h1><span class="code-tag"><%= course.code %></span> <%= course.title %></h1>
+
+    <dl class="details">
+      <dt>Credits</dt><dd><%= course.credits %></dd>
+      <dt>Trimester</dt><dd><%= course.trimester %></dd>
+      <dt>Language</dt><dd><%= languageNames[course.language] || course.language %> (<%= course.language %>)</dd>
+      <dt>Capacity</dt><dd><%= course.capacity %> students</dd>
+      <dt>Description</dt><dd><%= course.description || '—' %></dd>
+      <dt>Created</dt><dd><time datetime="<%= course.createdAt %>"><%= course.createdAt %></time></dd>
+      <dt>Updated</dt><dd><time datetime="<%= course.updatedAt %>"><%= course.updatedAt %></time></dd>
+    </dl>
+
+    <div class="actions">
+      <a class="button" href="/courses/<%= encodeURIComponent(course.id) %>/edit">Edit</a>
+      <form method="post" action="/courses/<%= encodeURIComponent(course.id) %>/delete"
+            data-confirm="Delete course <%= course.code %>? This cannot be undone.">
+        <button type="submit" class="danger">Delete</button>
+      </form>
+    </div>
+<%- include('../partials/footer') %>

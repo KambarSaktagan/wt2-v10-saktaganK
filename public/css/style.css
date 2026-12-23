@@ -1,0 +1,470 @@
+/* Plain, high-contrast, mobile-first styles (from 360px up to desktop). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #111;
+  background: #f4f6f8;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: #0b3d91;
+}
+
+code {
+  background: #e4e9ef;
+  padding: 0 0.25rem;
+  border-radius: 3px;
+}
+
+/* Visible focus for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 2px;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  background: #0b3d91;
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.brand {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  border-bottom-color: #ffcc80;
+}
+
+/* ---------- Home ---------- */
+.hero p {
+  max-width: 45rem;
+}
+
+.card-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* ---------- Forms ---------- */
+.field {
+  margin-bottom: 0.75rem;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 2px solid #555;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  color: #fff;
+  background: #0b3d91;
+  border: 2px solid #0b3d91;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.secondary {
+  color: #0b3d91;
+  background: #fff;
+}
+
+button.danger {
+  background: #b00020;
+  border-color: #b00020;
+}
+
+.course-form {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 1rem;
+  max-width: 44rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+
+.actions,
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.actions form {
+  margin: 0;
+}
+
+/* List filters */
+.filters {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-actions {
+  align-self: end;
+  margin-bottom: 0.75rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.muted {
+  color: #444;
+}
+
+.empty {
+  background: #fff;
+  border: 1px dashed #555;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+/* GPA calculator rows */
+.course-row {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.row-title {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+.buttons button {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Messages ---------- */
+.banner {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.banner.success {
+  background: #e6f4ea;
+  border: 2px solid #1b5e20;
+  color: #0f3d14;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: #8a0016;
+  font-weight: bold;
+}
+
+.error::before {
+  content: "\26A0  ";
+}
+
+.error-summary {
+  background: #fdecea;
+  border: 2px solid #b00020;
+  border-radius: 6px;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  margin-bottom: 1rem;
+  color: #5c0010;
+}
+
+.error-page .status-code {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+  color: #0b3d91;
+}
+
+/* ---------- Tables: scroll sideways inside the wrapper ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 30rem;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid #555;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #dde3ea;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.pagination .disabled {
+  color: #767676;
+}
+
+/* ---------- Details ---------- */
+.code-tag {
+  display: inline-block;
+  background: #0b3d91;
+  color: #fff;
+  padding: 0 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.details {
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.gpa {
+  font-size: 1.5rem;
+}
+
+/* Badges: colour AND text (plus an icon), so colour is never the only cue */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge.excellent {
+  background: #1b5e20;
+}
+
+.badge.excellent::before {
+  content: "\2605  ";
+}
+
+.badge.good {
+  background: #00695c;
+}
+
+.badge.good::before {
+  content: "\2713  ";
+}
+
+.badge.satisfactory {
+  background: #8a4b00;
+}
+
+.badge.satisfactory::before {
+  content: "\25CF  ";
+}
+
+.badge.at-risk {
+  background: #b00020;
+}
+
+.badge.at-risk::before {
+  content: "\26A0  ";
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  width: 100%;
+  max-width: 64rem;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  border-top: 2px solid #555;
+  font-size: 0.9rem;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .field-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .details dd {
+    margin: 0;
+  }
+}
+
+@media (min-width: 700px) {
+  .course-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 1rem;
+  }
+
+  .row-title {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: 2fr repeat(4, 1fr) auto;
+  }
+}
