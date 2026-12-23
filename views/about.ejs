@@ -1,0 +1,19 @@
+<%- include('partials/header', { nav: 'about' }) %>
+    <h1>About</h1>
+    <dl class="details">
+      <dt>Name</dt><dd><%= profile.name %></dd>
+      <dt>Student ID</dt><dd><%= profile.studentId %></dd>
+      <dt>Variant</dt><dd><%= profile.variant %></dd>
+      <dt>Domain</dt><dd><%= profile.domain %></dd>
+      <dt>Course</dt><dd><%= profile.course %></dd>
+    </dl>
+
+    <h2>Architecture</h2>
+    <p>Assignment 2 turns the Assignment 1 GPA calculator into an Express 5 application with EJS views.
+      Requests go through a fixed middleware chain (parsers, static files, logger, routes, 404, error handler).
+      Routes only connect URLs to controllers, controllers talk HTTP and call the course service,
+      the service holds the business rules (such as the unique course code), and the repository is the
+      only layer that reads and writes <code>data/courses.json</code>.</p>
+    <p>The HTML pages under <code>/courses</code> and the JSON API under <code>/api/courses</code> share the same
+      controller and service, so both always return the same data.</p>
+<%- include('partials/footer') %>

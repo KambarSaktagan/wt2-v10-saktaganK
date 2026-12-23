@@ -1,0 +1,85 @@
+<%- include('../partials/header', { nav: isEdit ? 'courses' : 'new' }) %>
+    <h1><%= title %></h1>
+
+    <% const fieldError = (name) => errors[name]; %>
+    <% if (Object.keys(errors).length > 0) { %>
+      <div class="error-summary" role="alert">
+        <p><%= message || 'Please fix the following:' %></p>
+        <ul>
+          <% for (const text of Object.values(errors)) { %>
+            <li><%= text %></li>
+          <% } %>
+        </ul>
+      </div>
+    <% } %>
+
+    <%# Limits below mirror courseSchema in middlewares/validate.js %>
+    <form class="course-form" method="post" action="<%= action %>">
+      <div class="field">
+        <label for="code">Code</label>
+        <input id="code" name="code" type="text" value="<%= values.code %>"
+               required minlength="5" maxlength="9" pattern="[A-Za-z]{2,5}[0-9]{3,4}"
+               title="2-5 letters followed by 3-4 digits, e.g. WT1208" autocomplete="off"
+               <% if (fieldError('code')) { %>aria-invalid="true" aria-describedby="error-code"<% } %>>
+        <% if (fieldError('code')) { %><p class="error" id="error-code"><%= fieldError('code') %></p><% } %>
+      </div>
+
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" value="<%= values.title %>"
+               required minlength="2" maxlength="200"
+               <% if (fieldError('title')) { %>aria-invalid="true" aria-describedby="error-title"<% } %>>
+        <% if (fieldError('title')) { %><p class="error" id="error-title"><%= fieldError('title') %></p><% } %>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="credits">Credits (1-10)</label>
+          <input id="credits" name="credits" type="number" value="<%= values.credits %>"
+                 required min="1" max="10" step="1"
+                 <% if (fieldError('credits')) { %>aria-invalid="true" aria-describedby="error-credits"<% } %>>
+          <% if (fieldError('credits')) { %><p class="error" id="error-credits"><%= fieldError('credits') %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="trimester">Trimester (1-12)</label>
+          <input id="trimester" name="trimester" type="number" value="<%= values.trimester %>"
+                 required min="1" max="12" step="1"
+                 <% if (fieldError('trimester')) { %>aria-invalid="true" aria-describedby="error-trimester"<% } %>>
+          <% if (fieldError('trimester')) { %><p class="error" id="error-trimester"><%= fieldError('trimester') %></p><% } %>
+        </div>
+
+        <div class="field">
+          <label for="capacity">Capacity (1-500)</label>
+          <input id="capacity" name="capacity" type="number" value="<%= values.capacity %>"
+                 required min="1" max="500" step="1"
+                 <% if (fieldError('capacity')) { %>aria-invalid="true" aria-describedby="error-capacity"<% } %>>
+          <% if (fieldError('capacity')) { %><p class="error" id="error-capacity"><%= fieldError('capacity') %></p><% } %>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="language">Language</label>
+        <select id="language" name="language" required
+                <% if (fieldError('language')) { %>aria-invalid="true" aria-describedby="error-language"<% } %>>
+          <option value="">Choose a language</option>
+          <% for (const lang of languages) { %>
+            <option value="<%= lang %>" <% if (values.language === lang) { %>selected<% } %>><%= languageNames[lang] %> (<%= lang %>)</option>
+          <% } %>
+        </select>
+        <% if (fieldError('language')) { %><p class="error" id="error-language"><%= fieldError('language') %></p><% } %>
+      </div>
+
+      <div class="field">
+        <label for="description">Description (optional, max 500 characters)</label>
+        <textarea id="description" name="description" rows="4" maxlength="500"
+                  <% if (fieldError('description')) { %>aria-invalid="true" aria-describedby="error-description"<% } %>><%= values.description %></textarea>
+        <% if (fieldError('description')) { %><p class="error" id="error-description"><%= fieldError('description') %></p><% } %>
+      </div>
+
+      <div class="actions">
+        <button type="submit"><%= isEdit ? 'Save changes' : 'Create course' %></button>
+        <a href="<%= cancelHref %>">Cancel</a>
+      </div>
+    </form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= profile.domain %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Course Platform</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/" <% if (locals.nav === 'home') { %>aria-current="page"<% } %>>Home</a></li>
+          <li><a href="/courses" <% if (locals.nav === 'courses') { %>aria-current="page"<% } %>>Courses</a></li>
+          <li><a href="/courses/new" <% if (locals.nav === 'new') { %>aria-current="page"<% } %>>Add Course</a></li>
+          <li><a href="/calculator" <% if (locals.nav === 'calculator') { %>aria-current="page"<% } %>>GPA Calculator</a></li>
+          <li><a href="/about" <% if (locals.nav === 'about') { %>aria-current="page"<% } %>>About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>

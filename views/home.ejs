@@ -1,0 +1,26 @@
+<%- include('partials/header', { nav: 'home' }) %>
+    <section class="hero">
+      <h1>University Course Platform</h1>
+      <p>Browse the university course catalogue, add and edit courses with their credits, trimester,
+        teaching language and capacity, and estimate your GPA on the AITU grading scale.</p>
+    </section>
+
+    <ul class="card-grid">
+      <li class="card">
+        <h2><a href="/courses">Courses</a></h2>
+        <p>Search, filter, sort and page through every course.</p>
+      </li>
+      <li class="card">
+        <h2><a href="/courses/new">Add Course</a></h2>
+        <p>Create a new course with a unique code such as WT1208.</p>
+      </li>
+      <li class="card">
+        <h2><a href="/calculator">GPA Calculator</a></h2>
+        <p>Convert percentages to AITU letter grades and a credit-weighted GPA.</p>
+      </li>
+      <li class="card">
+        <h2><a href="/about">About</a></h2>
+        <p>Author, variant and a short note on the architecture.</p>
+      </li>
+    </ul>
+<%- include('partials/footer') %>

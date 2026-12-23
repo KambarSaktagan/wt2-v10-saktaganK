@@ -1,0 +1,95 @@
+<%- include('../partials/header', { nav: 'courses' }) %>
+    <div class="page-head">
+      <h1>Courses</h1>
+      <a class="button" href="/courses/new">Add course</a>
+    </div>
+
+    <% if (banner) { %>
+      <p class="banner success" role="status"><%= banner %></p>
+    <% } %>
+
+    <form class="filters" method="get" action="/courses">
+      <div class="field">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="search" maxlength="100" value="<%= filters.q %>" placeholder="Code, title or description">
+      </div>
+      <div class="field">
+        <label for="language">Language</label>
+        <select id="language" name="language">
+          <option value="">All languages</option>
+          <% for (const lang of languages) { %>
+            <option value="<%= lang %>" <% if (filters.language === lang) { %>selected<% } %>><%= languageNames[lang] %> (<%= lang %>)</option>
+          <% } %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <% for (const field of sortFields) { %>
+            <option value="<%= field %>" <% if (filters.sort === field) { %>selected<% } %>><%= field %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="order">Order</label>
+        <select id="order" name="order">
+          <option value="asc" <% if (filters.order === 'asc') { %>selected<% } %>>Ascending</option>
+          <option value="desc" <% if (filters.order === 'desc') { %>selected<% } %>>Descending</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="limit">Per page</label>
+        <select id="limit" name="limit">
+          <% for (const n of limits) { %>
+            <option value="<%= n %>" <% if (filters.limit === n) { %>selected<% } %>><%= n %></option>
+          <% } %>
+          <% if (!limits.includes(filters.limit)) { %>
+            <option value="<%= filters.limit %>" selected><%= filters.limit %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button type="submit">Apply</button>
+        <a href="/courses">Reset</a>
+      </div>
+    </form>
+
+    <p class="muted"><%= total %> course<%= total === 1 ? '' : 's' %> found · page <%= filters.page %> of <%= totalPages %></p>
+
+    <% if (courses.length === 0) { %>
+      <p class="empty">No courses match these filters.</p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Code</th>
+              <th scope="col">Title</th>
+              <th scope="col">Credits</th>
+              <th scope="col">Trimester</th>
+              <th scope="col">Language</th>
+              <th scope="col">Capacity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for (const course of courses) { %>
+              <tr>
+                <td><a href="/courses/<%= encodeURIComponent(course.id) %>"><%= course.code %></a></td>
+                <td><%= course.title %></td>
+                <td><%= course.credits %></td>
+                <td><%= course.trimester %></td>
+                <td><%= course.language %></td>
+                <td><%= course.capacity %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+
+    <nav class="pagination" aria-label="Pagination">
+      <% if (prevHref) { %><a href="<%= prevHref %>" rel="prev">&larr; Previous</a><% } else { %><span class="disabled">&larr; Previous</span><% } %>
+      <span>Page <%= filters.page %> / <%= totalPages %></span>
+      <% if (nextHref) { %><a href="<%= nextHref %>" rel="next">Next &rarr;</a><% } else { %><span class="disabled">Next &rarr;</span><% } %>
+    </nav>
+<%- include('../partials/footer') %>

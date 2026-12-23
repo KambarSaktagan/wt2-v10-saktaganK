@@ -1,0 +1,15 @@
+<%- include('partials/header', { nav: '' }) %>
+    <section class="error-page">
+      <p class="status-code"><%= status %></p>
+      <h1><%= heading %></h1>
+      <p><%= message %></p>
+      <% if (details && Object.keys(details).length > 0) { %>
+        <ul class="error-summary">
+          <% for (const [field, text] of Object.entries(details)) { %>
+            <li><strong><%= field %>:</strong> <%= text %></li>
+          <% } %>
+        </ul>
+      <% } %>
+      <p><a href="/">Go to the home page</a> or <a href="/courses">browse all courses</a>.</p>
+    </section>
+<%- include('partials/footer') %>
