@@ -27,8 +27,4 @@ This file is the honest record of how AI tools were used for Assignment 1 (Web T
 - **Google Antigravity** (model: Claude Opus 5.5 Medium) generated most of the A2 code from my specification prompt: `app.js`/`server.js` split, routes, controllers, `courses.service.js` (search/filter/sort/pagination and the unique course code rule), `courses.repository.js` with the write queue, the custom middlewares (`logger`, `validate(schema)` + `courseSchema`, `load-item`, `not-found`, `error-handler`), the EJS views and partials, the updated stylesheet, `public/js/main.js`, the seed data in `data/courses.json`, `tests/a2.test.js` and the README/AI usage updates.
 - It also ran `npm test` and a temporary smoke test against `node server.js` to check status codes, the 400/409 form flows, 404 pages and XSS escaping.
 
-### What I still have to review and verify myself
 
-- Read every layer (routes, controllers, services, models, middlewares) so I can explain the request flow and the middleware order in the defense.
-- Check by hand in the browser: list filters and pagination, create/edit/delete with the confirm dialog, 400 and 409 form errors, the 404 page, and a course titled `<script>alert(1)</script>` rendering as text with no alert.
-- Capture the five A2 screenshots listed in `README.md`.
